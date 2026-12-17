@@ -92,11 +92,11 @@ function onKeyDown(e) {
     switch (e.key.toLowerCase()) {
         case 'h':
             // 隐藏全部 UI，方便截图 / 录屏当壁纸
-            document.body.classList.toggle('ui-hidden-all');
+            if (!e.repeat) document.body.classList.toggle('ui-hidden-all');
             break;
         case 'd':
             // 手势调试数值默认藏起来，需要调阈值时按 D 打开
-            document.body.classList.toggle('debug-visible');
+            if (!e.repeat) document.body.classList.toggle('debug-visible');
             break;
         case 't':
             STATE.mode = 'TREE';
